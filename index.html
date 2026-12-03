@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olho no Lance — Central de Palpites e Ranking</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="natal-snow-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="./index.html" class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>Olho no Lance</span>
+      </a>
+
+      <nav class="nav-acoes" aria-label="Navegação principal">
+        <a id="link-ranking-topo" href="./ranking/index.html" class="btn btn--secundario">
+          Ranking
+        </a>
+        <button id="btn-copiar-link" type="button" class="btn btn--primario">
+          Compartilhar link
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="faixa-resenha" role="note">
+    <div class="container faixa-resenha__inner">
+      <span>🎄 Clima de resenha e fim de ano na rodada</span>
+      <span class="faixa-resenha__pill">🏆 Palpites em dia</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero__box">
+        <!-- Jogadores em destaque nos cantos do Hero -->
+        <img
+          src="./assets/decoracao/pele.png"
+          alt=""
+          aria-hidden="true"
+          class="hero__player hero__player--left"
+          data-base="./assets/decoracao/pele"
+        />
+        <img
+          src="./assets/decoracao/neymar.png"
+          alt=""
+          aria-hidden="true"
+          class="hero__player hero__player--right"
+          data-base="./assets/decoracao/neymar"
+        />
+
+        <div class="hero__conteudo">
+          <span class="hero__tag">Link único do bolão</span>
+          <h1 class="hero__titulo">Palpites, torneios e classificação em um só lugar.</h1>
+          <p class="hero__texto">
+            Escolha a competição da rodada, registre seus palpites antes do início dos jogos
+            e acompanhe a pontuação geral atualizada.
+          </p>
+
+          <div class="hero__cta">
+            <a id="link-palpites-hero" href="./palpites/brasileirao/index.html" class="btn btn--primario">
+              Ir para Palpites
+            </a>
+            <a id="link-ranking-hero" href="./ranking/index.html" class="btn btn--secundario">
+              Ver Ranking Geral
+            </a>
+          </div>
+        </div>
+
+        <img id="img-trofeu-hero" src="./assets/Escudos/trofeu.png" alt="Troféu Bolão FC" class="hero__trofeu" />
+
+        <div class="hero__meta">
+          <span>Campeonatos integrados: Brasileirão, Copa do Brasil e Libertadores</span>
+          <span id="status-atualizacao">Hub pronto</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--torneios" aria-labelledby="titulo-torneios">
+      <!-- Craques nos cantos superiores do painel de torneios -->
+      <img
+        src="./assets/decoracao/messi.png"
+        alt=""
+        aria-hidden="true"
+        class="torneios__player torneios__player--left"
+        data-base="./assets/decoracao/messi"
+      />
+      <img
+        src="./assets/decoracao/cristiano%20ronaldo.png"
+        alt=""
+        aria-hidden="true"
+        class="torneios__player torneios__player--right"
+        data-base="./assets/decoracao/cristiano%20ronaldo"
+      />
+
+      <div class="natal-lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="secao__cabecalho secao__cabecalho--centro">
+        <h2 id="titulo-torneios" class="secao__titulo">Torneios disponíveis</h2>
+        <p class="secao__sub">Acesse diretamente a grade de palpites de cada competição.</p>
+      </div>
+
+      <div id="torneios-grid" class="grid-torneios"></div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-regras">
+      <div class="secao__cabecalho">
+        <h2 id="titulo-regras" class="secao__titulo">Como funciona</h2>
+        <p class="secao__sub">Fluxo simples para palpitar e conferir resultados.</p>
+      </div>
+      <div class="grid-regras">
+        <article class="card regra-item regra-item--verde">
+          <strong>1. Escolha o torneio</strong>
+          <p>Entre na aba da competição desejada e preencha os placares da rodada.</p>
+        </article>
+        <article class="card regra-item regra-item--ouro">
+          <strong>2. Acompanhe a tabela</strong>
+          <p>Após o lançamento dos resultados, confira sua posição no ranking geral.</p>
+        </article>
+        <article class="card regra-item regra-item--vermelho">
+          <strong>3. Transparência</strong>
+          <p>Resultados e conferências ficam organizados para consulta rápida da turma.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Bolão FC • Organização unificada</span>
+    </div>
+  </footer>
+
+  <!-- Fallback automático caso alguma imagem da pasta decoracao seja .jpg ou .webp -->
+  <script>
+    document.querySelectorAll('img[data-base]').forEach((img) => {
+      const exts = ['.jpg', '.jpeg', '.webp'];
+      let idx = 0;
+      img.addEventListener('error', () => {
+        if (idx < exts.length) {
+          img.src = img.dataset.base + exts[idx];
+          idx += 1;
+        } else {
+          img.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+  <script src="./assets/js/caminho.js"></script>
+  <script src="./assets/js/ui.js"></script>
+  <script src="./assets/js/hub.js"></script>
+</body>
+</html>

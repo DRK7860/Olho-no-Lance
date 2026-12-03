@@ -1,0 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+    --palestra-bg: #06110d;
+    --palestra-surface: rgba(11, 29, 22, 0.9);
+    --palestra-surface-elevated: rgba(16, 42, 32, 0.94);
+    --palestra-verde-oficial: #16724c;
+    --palestra-verde-claro: #34d399;
+    --palestra-branco: #f8fafc;
+    --palestra-muted: #94a3b8;
+    --palestra-dourado: #eab308;
+    --palestra-dourado-suave: rgba(234, 179, 8, 0.16);
+    --palestra-borda: rgba(148, 163, 184, 0.16);
+    --palestra-borda-dourada: rgba(234, 179, 8, 0.34);
+    --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.futuristic-hud {
+    background-color: var(--palestra-bg);
+    background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(22, 114, 76, 0.32) 0%, transparent 70%),
+        radial-gradient(circle at 88% 15%, rgba(234, 179, 8, 0.08) 0%, transparent 45%);
+    color: var(--palestra-branco);
+    font-family: var(--font-ui);
+    padding: 20px 14px 40px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+.cyber-grid-overlay {
+    display: none;
+}
+
+.container-planilha {
+    width: 100%;
+    max-width: 1360px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ============================================================
+   CABEÇALHO + SELETOR DE COMPETIÇÃO
+   ============================================================ */
+.banner {
+    background: linear-gradient(160deg, rgba(22, 114, 76, 0.22) 0%, rgba(10, 26, 20, 0.95) 60%);
+    border: 1px solid var(--palestra-borda-dourada);
+    border-radius: 18px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+}
+
+.banner-identidade {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hud-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #fde68a;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--palestra-verde-claro);
+    box-shadow: 0 0 8px var(--palestra-verde-claro);
+}
+
+.banner h1 {
+    font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.banner h1 img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--palestra-verde-claro);
+    animation: pulse 1.8s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.banner-contexto {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--palestra-muted);
+}
+
+#display-titulo-rodada {
+    color: var(--palestra-verde-claro);
+    font-weight: 700;
+}
+
+.seletor-sala-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 240px;
+}
+
+.seletor-sala-container label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #fde68a;
+}
+
+.seletor-sala-container select {
+    background: rgba(6, 17, 13, 0.9);
+    border: 1px solid var(--palestra-borda-dourada);
+    color: var(--palestra-branco);
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.seletor-sala-container select:focus {
+    border-color: var(--palestra-verde-claro);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+}
+
+/* ============================================================
+   BARRA DE NAVEGAÇÃO (ABAS + AÇÕES RÁPIDAS)
+   ============================================================ */
+.adm-navbar {
+    background: var(--palestra-surface);
+    border: 1px solid var(--palestra-borda);
+    border-radius: 16px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    backdrop-filter: blur(10px);
+}
+
+.adm-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.adm-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--palestra-muted);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+}
+
+.adm-tab:hover {
+    color: var(--palestra-branco);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.adm-tab.ativo {
+    color: #ecfdf5;
+    background: rgba(22, 114, 76, 0.35);
+    border-color: rgba(52, 211, 153, 0.42);
+    box-shadow: 0 4px 14px rgba(22, 114, 76, 0.25);
+}
+
+.controles-centro {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-acao-custom {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.18s var(--ease), filter 0.18s var(--ease);
+}
+
+.btn-acao-custom:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.btn-acao-custom:active {
+    transform: scale(0.98);
+}
+
+.btn-travar-cyber {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.38);
+    color: #fca5a5;
+}
+
+.btn-adicionar-cyber {
+    background: linear-gradient(135deg, #fde047, #eab308);
+    color: #0b160f;
+}
+
+.btn-resetar {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    color: #cbd5e1;
+}
+
+/* ============================================================
+   SEÇÕES / ABAS DE CONTEÚDO
+   ============================================================ */
+.adm-secao {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.adm-secao.ativa {
+    display: flex;
+}
+
+.secao-subbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 4px;
+}
+
+.subbar-titulo {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--palestra-branco);
+}
+
+.subbar-dica {
+    font-size: 0.74rem;
+    color: var(--palestra-muted);
+}
+
+/* ============================================================
+   PLANILHA DE CLASSIFICAÇÃO E GABARITO
+   ============================================================ */
+.tabela-excel-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--palestra-surface);
+    border: 1px solid var(--palestra-borda-dourada);
+    border-radius: 16px;
+    box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.6);
+}
+
+.tabela-excel-container::-webkit-scrollbar {
+    height: 7px;
+}
+
+.tabela-excel-container::-webkit-scrollbar-track {
+    background: rgba(6, 17, 13, 0.8);
+}
+
+.tabela-excel-container::-webkit-scrollbar-thumb {
+    background: rgba(234, 179, 8, 0.45);
+    border-radius: 999px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    white-space: nowrap;
+}
+
+th, td {
+    border-bottom: 1px solid var(--palestra-borda);
+    border-right: 1px solid rgba(148, 163, 184, 0.08);
+    padding: 11px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+th {
+    background: #0d2b20;
+    color: #fde68a;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--palestra-borda-dourada);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+tbody tr:hover {
+    background: rgba(52, 211, 153, 0.06);
+}
+
+.input-placar-gabarito {
+    width: 54px;
+    background: rgba(6, 17, 13, 0.92);
+    border: 1.5px solid var(--palestra-dourado);
+    color: #fde68a;
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 800;
+    outline: none;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.input-placar-gabarito:focus {
+    border-color: var(--palestra-verde-claro);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+}
+
+/* ============================================================
+   CARD DE JOGO EM DESTAQUE NO RANKING
+   ============================================================ */
+.info-bolao.destaque-card {
+    background: var(--palestra-surface);
+    border: 1px solid var(--palestra-borda-dourada);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.seletor-jogo-box {
+    width: 100%;
+    max-width: 440px;
+}
+
+.painel-jogo-detalhes {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.painel-jogo-detalhes[style*="display: block"] {
+    display: flex !important;
+}
+
+.btn-enviar-ranking {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    padding: 11px 22px;
+    font-size: 0.82rem;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+@media (max-width: 640px) {
+    body.futuristic-hud {
+        padding: 12px 10px 28px;
+    }
+
+    .banner {
+        padding: 16px;
+    }
+
+    .seletor-sala-container {
+        width: 100%;
+    }
+
+    .adm-navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .adm-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .controles-centro {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .btn-resetar {
+        grid-column: 1 / -1;
+    }
+}

@@ -1,0 +1,877 @@
+/* ============================================================
+   ESTILIZAÇÃO REFINADA - COPA DO BRASIL
+   Tipografia: Plus Jakarta Sans & Inter
+   ============================================================ */
+
+:root {
+    --bg-page: #0b1329;
+    --card-surface: #ffffff;
+    --card-soft: #f8fafc;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --brasil-green: #00a859;
+    --brasil-green-dark: #007d42;
+    --brasil-yellow: #f1c40f;
+    --brasil-blue: #0038a8;
+
+    --gremio-blue: #0d80bf;
+    --palmeiras-green: #006437;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+}
+
+/* Variáveis do Modo Escuro nos Cards */
+body.dark-theme {
+    --bg-page: #060b19;
+    --card-surface: #111b36;
+    --card-soft: #0b1329;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.28);
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
+}
+
+/* Botão de Alternância de Tema */
+.top-controls {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body.clean-page-body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px 40px;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+}
+
+.bg-blur-ambient {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0, 168, 89, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(0, 56, 168, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 45%, rgba(241, 196, 15, 0.06), transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.label-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Banner Principal */
+.banner {
+    text-align: center;
+    padding: 26px 22px 24px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1.5px solid rgba(241, 196, 15, 0.65);
+    border-radius: 20px;
+    box-shadow:
+        0 14px 34px -10px rgba(0, 0, 0, 0.42),
+        0 0 0 1px rgba(0, 56, 168, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--brasil-green), var(--brasil-yellow), var(--brasil-blue));
+}
+
+.banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(241, 196, 15, 0.14), transparent 65%);
+    pointer-events: none;
+}
+
+.banner-kicker {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.badge-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--brasil-green), var(--brasil-green-dark));
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    box-shadow: 0 4px 10px -2px rgba(0, 168, 89, 0.35);
+}
+
+.banner-ano {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--brasil-blue);
+    background: rgba(0, 56, 168, 0.08);
+    border: 1px solid rgba(0, 56, 168, 0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+}
+
+.banner-titulo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1;
+}
+
+.titulo-topo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 2.6px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.titulo-destaque {
+    font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+    font-style: italic;
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--brasil-blue) 0%, var(--brasil-green-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.banner-subtitulo {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Atalhos de Navegação */
+.atalhos-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.btn-atalho {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--text-primary);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.84rem;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+/* Painel de Regras */
+.info-bolao {
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.22);
+}
+
+.info-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.valor-bolao {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.valor-bolao strong {
+    color: var(--brasil-blue);
+    font-weight: 800;
+}
+
+.badge-status-rodada {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(168, 6, 0, 0.993);
+    background: rgba(168, 6, 0, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.regras-lista {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.79rem;
+    color: var(--text-secondary);
+}
+
+.regras-lista li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.regras-lista strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.ponto-indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.ponto-indicador.exato { background-color: #10b981; }
+.ponto-indicador.resultado { background-color: #f59e0b; }
+.ponto-indicador.erro { background-color: #ef4444; }
+
+/* Seção Pix Minimalista */
+.card-pix {
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.22);
+}
+
+.pix-linha-unica {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pix-info-curta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pix-titulo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--brasil-green-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.pix-subtexto {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.btn-copiar {
+    background: linear-gradient(135deg, var(--brasil-green) 0%, var(--brasil-blue) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.76rem;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px -3px rgba(0, 168, 89, 0.4);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-copiar:active {
+    transform: scale(0.96);
+    filter: brightness(0.95);
+}
+
+.pix-feedback {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--brasil-green-dark);
+    min-height: 14px;
+}
+
+/* Input de Nome */
+.nome-input {
+    width: 100%;
+    background: var(--card-surface);
+    border: 1.5px solid var(--border-strong);
+    padding: 14px 16px;
+    border-radius: 14px;
+    color: var(--text-primary);
+    font-size: 0.94rem;
+    font-weight: 500;
+    outline: none;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.2);
+}
+
+.nome-input::placeholder {
+    color: var(--text-muted);
+}
+
+.nome-input:focus {
+    border-color: var(--brasil-green);
+    box-shadow: 0 0 0 4px rgba(0, 168, 89, 0.18);
+}
+
+.nome-input:disabled {
+    background: #e2e8f0;
+    color: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Card do Confronto */
+.tabela-jogos,
+.grid-jogos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-confronto {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 18px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border: 2px solid #eab308;
+    border-top: none;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.22), transparent 58%),
+        radial-gradient(circle at 15% 85%, rgba(202, 138, 4, 0.12), transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(234, 179, 8, 0.12), transparent 50%),
+        linear-gradient(180deg, #fffdf5 0%, #fef9e7 52%, #f8fafc 100%);
+    box-shadow:
+        0 14px 32px -10px rgba(161, 98, 7, 0.35),
+        0 0 0 1px rgba(250, 204, 21, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.confronto-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.confronto-fase {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--brasil-blue);
+    background: rgba(0, 56, 168, 0.08);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.confronto-data {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.confronto-duelo {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.time-bloco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.escudo-wrap {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.escudo-img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+}
+
+.time-bloco:hover .escudo-img {
+    transform: translateY(-2px) scale(1.06);
+}
+
+.time-nome {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+/* Fundo natalino refinado na área de placar */
+.placar-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 15px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(220, 38, 38, 0.14), transparent 55%),
+        radial-gradient(circle at 88% 80%, rgba(0, 168, 89, 0.16), transparent 55%),
+        linear-gradient(135deg, #fffdf7 0%, #f8fafc 50%, #f3fbf7 100%);
+    border: 1.5px dashed rgba(217, 119, 6, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 12px -6px rgba(15, 23, 42, 0.18);
+}
+
+.placar-box::before {
+    content: '❄';
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    font-size: 0.62rem;
+    line-height: 1;
+    color: rgba(217, 119, 6, 0.55);
+    pointer-events: none;
+}
+
+.placar-box .palpite-input,
+.placar-box .placar-x {
+    position: relative;
+    z-index: 1;
+}
+
+.palpite-input {
+    width: 48px;
+    height: 48px;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    background: #ffffff;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 10px;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.palpite-input::-webkit-outer-spin-button,
+.palpite-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.palpite-input::placeholder {
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+.palpite-input:focus {
+    border-color: var(--brasil-blue);
+    box-shadow: 0 0 0 3px rgba(0, 56, 168, 0.14);
+}
+
+.palpite-input.preenchido {
+    border-color: var(--brasil-green);
+    background: rgba(0, 168, 89, 0.06);
+    color: var(--brasil-green-dark);
+}
+
+.palpite-input:disabled {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.placar-x {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+/* Botão de Envio */
+.btn-enviar {
+    background: linear-gradient(135deg, var(--brasil-green) 0%, var(--brasil-blue) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.96rem;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px -4px rgba(0, 168, 89, 0.45);
+    width: 100%;
+}
+
+.btn-enviar.encerrado,
+.btn-enviar.aguardando {
+    background: #334155;
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.mensagem-status {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-height: 20px;
+    color: #e2e8f0;
+}
+
+/* Ajustes finos quando o Modo Escuro está ativo */
+body.dark-theme .banner {
+    background: linear-gradient(180deg, #132042 0%, #0e1730 100%);
+    border-color: rgba(241, 196, 15, 0.45);
+}
+
+body.dark-theme .banner-ano {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+body.dark-theme .titulo-destaque {
+    background: linear-gradient(135deg, #34d399 0%, #facc15 55%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.dark-theme .btn-atalho {
+    background: var(--card-surface);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+}
+
+body.dark-theme .valor-bolao strong {
+    color: #60a5fa;
+}
+
+body.dark-theme .badge-status-rodada {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.16);
+}
+
+body.dark-theme .pix-titulo,
+body.dark-theme .pix-feedback {
+    color: #34d399;
+}
+
+body.dark-theme .confronto-fase {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.16);
+}
+
+body.dark-theme .palpite-input {
+    background: #162244;
+    color: #f8fafc;
+}
+
+body.dark-theme .palpite-input.preenchido {
+    border-color: #34d399;
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+}
+
+body.dark-theme .nome-input:disabled,
+body.dark-theme .palpite-input:disabled {
+    background: #0a1022;
+    color: #475569;
+}
+
+body.dark-theme .placar-box {
+    background:
+        radial-gradient(circle at 15% 18%, rgba(239, 68, 68, 0.22), transparent 58%),
+        radial-gradient(circle at 85% 82%, rgba(16, 185, 129, 0.22), transparent 58%),
+        linear-gradient(135deg, #16152b 0%, #0d1730 52%, #0c221d 100%);
+    border-color: rgba(250, 204, 21, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-theme .placar-box::before {
+    color: rgba(250, 204, 21, 0.65);
+}
+
+body.dark-theme .card-confronto {
+    background:
+        radial-gradient(circle at 14% 78%, rgba(13, 128, 191, 0.16), transparent 50%),
+        radial-gradient(circle at 86% 78%, rgba(16, 185, 129, 0.14), transparent 50%),
+        linear-gradient(180deg, #132042 0%, #0d162e 100%);
+    border-color: rgba(250, 204, 21, 0.28);
+    border-top: none;
+    box-shadow:
+        0 16px 34px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.dark-theme .card-confronto::before {
+    opacity: 0.9;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+}
+
+/* ============================================================
+   ENFEITES DE NATAL SUTIS
+   ============================================================ */
+
+.natal-snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.45;
+    background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 28% 64%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 46% 32%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 68% 76%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 84% 24%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 91% 58%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+    background-size: 320px 320px;
+    animation: neveSuave 18s linear infinite;
+}
+
+@keyframes neveSuave {
+    from {
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    }
+    to {
+        background-position: 0 320px, -40px 320px, 30px 320px, -25px 320px, 40px 320px, -15px 320px;
+    }
+}
+
+.natal-lights {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 8px;
+    margin: -14px 0 12px;
+    border-top: 1.5px solid rgba(100, 116, 139, 0.25);
+}
+
+.natal-lights span {
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    margin-top: -1px;
+    display: inline-block;
+}
+
+.natal-lights span:nth-child(3n + 1) {
+    background: #ef4444;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.55);
+}
+
+.natal-lights span:nth-child(3n + 2) {
+    background: #facc15;
+    box-shadow: 0 2px 8px rgba(250, 204, 21, 0.6);
+}
+
+.natal-lights span:nth-child(3n + 3) {
+    background: #10b981;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.55);
+}
+
+.badge-natal {
+    position: relative;
+    overflow: visible;
+}
+
+.gorro-natal {
+    position: absolute;
+    top: -9px;
+    left: -6px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 12px solid #dc2626;
+    transform: rotate(-22deg);
+    pointer-events: none;
+}
+
+.gorro-natal::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: -9px;
+    width: 18px;
+    height: 4px;
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.gorro-natal::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: 5px;
+    height: 5px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   NEVE ACUMULADA NO TOPO DOS ATALHOS, PIX, REGRAS E CONFRONTO
+   ============================================================ */
+
+.btn-atalho,
+.info-bolao,
+.card-pix,
+.card-confronto {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-atalho::before,
+.info-bolao::before,
+.card-pix::before,
+.card-confronto::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 15px;
+    pointer-events: none;
+    z-index: 2;
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: 160px 15px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 15' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L160,0 L160,8.5 C140,13.5 120,3.5 100,8.5 C80,13.5 60,3.5 40,8.5 C20,13.5 10,8.5 0,8.5 Z' fill='%2394a3b8' fill-opacity='0.42'/%3E%3Cpath d='M0,0 L160,0 L160,7 C140,12 120,2 100,7 C80,12 60,2 40,7 C20,12 10,7 0,7 Z' fill='%23ffffff' fill-opacity='0.98'/%3E%3C/svg%3E");
+    filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28));
+}
+
+body.dark-theme .btn-atalho::before,
+body.dark-theme .info-bolao::before,
+body.dark-theme .card-pix::before,
+body.dark-theme .card-confronto::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L160,0 L160,7 C140,12 120,2 100,7 C80,12 60,2 40,7 C20,12 10,7 0,7 Z' fill='%23ffffff' fill-opacity='0.95'/%3E%3C/svg%3E");
+    opacity: 0.9;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .natal-snow-layer {
+        animation: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .confronto-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .palpite-input {
+        width: 42px;
+        height: 44px;
+        font-size: 1.15rem;
+    }
+}

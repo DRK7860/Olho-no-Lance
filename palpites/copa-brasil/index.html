@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolão | Final da Copa do Brasil</title>
+    <link rel="stylesheet" href="./copa.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="clean-page-body">
+
+    <div class="bg-blur-ambient"></div>
+    <div class="natal-snow-layer" aria-hidden="true"></div>
+
+    <main class="container">
+        <div class="top-controls">
+            <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar tema claro ou escuro">
+                <span id="tema-icone" aria-hidden="true">🌙</span>
+                <span id="tema-texto">Modo Escuro</span>
+            </button>
+        </div>
+
+        <header class="banner">
+            <div class="natal-lights" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span>
+            </div>
+
+            <div class="banner-kicker">
+                <span class="badge-tag badge-natal">
+                    <span class="gorro-natal" aria-hidden="true"></span>
+                    🏆 GRANDE RODADA
+                </span>
+                <span class="banner-ano">🎄 EDIÇÃO 2026</span>
+            </div>
+            <h1 class="banner-titulo">
+                <span class="titulo-topo">CAMPEONATO</span>
+                <span class="titulo-destaque">COPA DO BRASIL</span>
+            </h1>
+            <p class="banner-subtitulo">Dê o seu palpite para a decisão em jogo único</p>
+        </header>
+
+        <nav class="atalhos-container" aria-label="Navegação entre campeonatos">
+            <a href="../brasileirao/index.html" class="btn-atalho">⚽ Brasileirão</a>
+            <a href="../Libertadores/index.html" class="btn-atalho">⭐ Libertadores</a>
+        </nav>
+
+        <section class="info-bolao">
+            <div class="info-topo">
+                <span class="valor-bolao">Valor da Aposta: <strong>R$ 10,00</strong></span>
+                <span class="badge-status-rodada">AO VIVO</span>
+            </div>
+            <ul class="regras-lista">
+                <li><span class="ponto-indicador exato"></span> Placar Exato: <strong>15 pts</strong></li>
+                <li><span class="ponto-indicador resultado"></span> Vencedor/Empate: <strong>5 pts</strong></li>
+                <li><span class="ponto-indicador erro"></span> Erro: <strong>0 pts</strong></li>
+            </ul>
+        </section>
+
+        <!-- Seção de Pagamento via Pix Minimalista -->
+        <section class="card-pix">
+            <div class="pix-linha-unica">
+                <div class="pix-info-curta">
+                    <span class="pix-titulo">💳 Pagamento via Pix</span>
+                    <span class="pix-subtexto">Realização de pagamento dos palpites</span>
+                </div>
+                <button type="button" id="btn-copiar-pix" class="btn-copiar" data-pix="19655957829">📋 Copiar Pix</button>
+            </div>
+            <span id="pix-feedback" class="pix-feedback" role="status" aria-live="polite"></span>
+        </section>
+
+        <div class="nome-container">
+            <label for="nome-apostador" class="label-input-hidden">Seu Nome</label>
+            <input
+                type="text"
+                id="nome-apostador"
+                class="nome-input"
+                placeholder="Digite seu nome completo para registrar..."
+                autocomplete="name"
+                spellcheck="false"
+                maxlength="80"
+            >
+        </div>
+
+        <section class="tabela-jogos">
+            <div id="lista-jogos" class="grid-jogos" aria-label="Confronto da final">
+                <article
+                    class="card-confronto"
+                    data-nome-jogo="Grêmio x Palmeiras"
+                    data-jogo-id="final-copa-brasil-2026"
+                >
+                    <div class="confronto-meta">
+                        <span class="confronto-fase">FINAL</span>
+                        <span class="confronto-data">06/12/2026 • 16h • Brasília</span>
+                    </div>
+
+                    <div class="confronto-duelo">
+                        <div class="time-bloco time-casa">
+                            <div class="escudo-wrap">
+                                <img
+                                    src="../../assets/Escudos/gremio.png"
+                                    alt="Escudo do Grêmio"
+                                    class="escudo-img"
+                                    onerror="this.src='../../assets/Escudos/trofeu.png'"
+                                >
+                            </div>
+                            <span class="time-nome">Grêmio</span>
+                        </div>
+
+                        <div class="placar-box">
+                            <input
+                                type="number"
+                                class="palpite-input"
+                                data-time="A"
+                                min="0"
+                                max="20"
+                                inputmode="numeric"
+                                aria-label="Gols do Grêmio"
+                                placeholder="-"
+                            >
+                            <span class="placar-x" aria-hidden="true">X</span>
+                            <input
+                                type="number"
+                                class="palpite-input"
+                                data-time="B"
+                                min="0"
+                                max="20"
+                                inputmode="numeric"
+                                aria-label="Gols do Palmeiras"
+                                placeholder="-"
+                            >
+                        </div>
+
+                        <div class="time-bloco time-fora">
+                            <div class="escudo-wrap">
+                                <img
+                                    src="../../assets/Escudos/palmeiras.png"
+                                    alt="Escudo do Palmeiras"
+                                    class="escudo-img"
+                                    onerror="this.src='../../assets/Escudos/trofeu.png'"
+                                >
+                            </div>
+                            <span class="time-nome">Palmeiras</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <p id="mensagem-status" class="mensagem-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <button type="button" id="btn-enviar" class="btn-enviar">REGISTRAR PALPITES</button>
+    </main>
+
+    <!-- SDKs do Firebase (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js" defer></script>
+
+    <!-- Configuração Central do Firebase -->
+    <script src="../../assets/js/firebase-config.js" defer></script>
+    <script src="./copa.js" defer></script>
+</body>
+</html>

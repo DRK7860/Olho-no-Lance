@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classificação Geral | Bolão FC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ranking.css">
+</head>
+<body>
+
+    <main class="container">
+        <header class="banner">
+            <div class="banner-top-row">
+                <span id="badge-campeonato-ativo" class="badge-sub">Carregando Torneio...</span>
+                <span id="status-ao-vivo" class="live-pill" title="Sincronizado em tempo real com o Firebase">
+                    <span class="live-dot"></span> AO VIVO
+                </span>
+            </div>
+            <h1>CLASSIFICAÇÃO</h1>
+            <p class="banner-sub">Toque em qualquer jogador para conferir os palpites e o desempenho na rodada</p>
+        </header>
+
+        <section id="podium-container" class="podium-container oculto" aria-label="Pódio dos 3 primeiros">
+            <!-- Renderizado dinamicamente pelo JS -->
+        </section>
+
+        <section id="tabela-classificacao-card" class="tabela-card oculto">
+            <div class="tabela-header">
+                <span id="titulo-tabela-card">Classificação Geral</span>
+                <span id="contador-apostadores" class="tabela-contador">0 apostadores</span>
+            </div>
+
+            <div class="tabela-controles">
+                <div class="busca-wrapper">
+                    <input
+                        type="search"
+                        id="filtro-busca-jogador"
+                        class="busca-input"
+                        placeholder="Buscar jogador..."
+                        aria-label="Buscar jogador pelo nome"
+                        autocomplete="off"
+                    >
+                </div>
+                <div id="filtros-desempenho" class="filtros-pills" role="group" aria-label="Filtrar classificação por tipo de acerto">
+                    <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos</button>
+                    <button type="button" class="filtro-btn" data-filtro="exato">Cravou (+15)</button>
+                    <button type="button" class="filtro-btn" data-filtro="acerto">Acertou (+5)</button>
+                </div>
+            </div>
+
+            <div id="ranking-lista" class="ranking-lista">
+                <div class="estado-vazio">Carregando classificação...</div>
+            </div>
+        </section>
+
+        <div id="aviso-aguardando-inicio" class="tabela-card">
+            <div class="estado-vazio">Aguardando resultados oficiais para iniciar a classificação.</div>
+        </div>
+    </main>
+
+    <!-- SDKs do Firebase (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js" defer></script>
+
+    <!-- 1. Configuração do Firebase -->
+    <script src="firebase-config.js" defer></script>
+
+    <!-- 2. Lógica de leitura, pontuação e exibição -->
+    <script src="ranking.js" defer></script>
+</body>
+</html>

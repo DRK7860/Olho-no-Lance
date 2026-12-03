@@ -1,0 +1,771 @@
+/* ============================================================
+   ESTILIZAÇÃO PADRÃO - LIBERTADORES (ESTÁDIO NATALINO & TAÇA)
+   ============================================================ */
+
+:root {
+    --bg-page: #050a14;
+    --card-surface: #ffffff;
+    --card-soft: #f8fafc;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --taca-gold: #f5c542;
+    --taca-gold-dark: #b45309;
+    --gramado-green: #16a34a;
+    --estadio-navy: #0f172a;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+}
+
+body.dark-theme {
+    --bg-page: #040811;
+    --card-surface: #0d1526;
+    --card-soft: #132038;
+    --border-subtle: rgba(245, 197, 66, 0.28);
+    --border-strong: rgba(245, 197, 66, 0.42);
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body.clean-page-body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 26px 14px 40px;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.bg-blur-ambient {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 12%, rgba(245, 197, 66, 0.16), transparent 44%),
+        radial-gradient(circle at 82% 20%, rgba(22, 163, 74, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(220, 38, 38, 0.11), transparent 50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.stadium-spotlight {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    height: 280px;
+    background: radial-gradient(ellipse at top, rgba(245, 197, 66, 0.16) 0%, rgba(34, 197, 94, 0.08) 45%, transparent 78%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.label-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Topo e botão de tema */
+.top-controls {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(245, 197, 66, 0.32);
+    color: #f8fafc;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+/* Banner da Taça & Natal no Estádio */
+.banner {
+    text-align: center;
+    padding: 25px 20px 22px;
+    background: linear-gradient(180deg, #fffdf6 0%, #fef9e7 100%);
+    border: 1.5px solid rgba(245, 197, 66, 0.72);
+    border-radius: 20px;
+    box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--gramado-green), var(--taca-gold), #dc2626, var(--taca-gold));
+}
+
+.banner-kicker {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.badge-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #0b1120;
+    background: linear-gradient(135deg, #fde047 0%, var(--taca-gold) 100%);
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 12px -3px rgba(245, 197, 66, 0.45);
+}
+
+.banner-ano {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--taca-gold-dark);
+    background: rgba(245, 197, 66, 0.16);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.banner-titulo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    line-height: 1.05;
+}
+
+.titulo-topo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.titulo-destaque {
+    font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+    font-style: italic;
+    font-size: 1.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #b45309 0%, #eab308 50%, #15803d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.banner-subtitulo {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Atalhos entre campeonatos */
+.atalhos-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.btn-atalho {
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
+}
+
+/* Painel de informações e progresso */
+.info-bolao {
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.3);
+}
+
+.info-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.valor-bolao {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.valor-bolao strong {
+    color: var(--taca-gold-dark);
+    font-weight: 800;
+}
+
+.contador-progresso {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--card-soft);
+    border: 1px solid var(--border-subtle);
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.regras-lista {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.regras-lista li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.regras-lista strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.ponto-indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.ponto-indicador.exato { background-color: #10b981; }
+.ponto-indicador.resultado { background-color: #f59e0b; }
+.ponto-indicador.erro { background-color: #ef4444; }
+
+/* Seção Pix Minimalista */
+.card-pix {
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 15px 18px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.3);
+}
+
+.pix-linha-unica {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pix-info-curta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pix-titulo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--taca-gold-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.pix-subtexto {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.btn-copiar {
+    background: linear-gradient(135deg, #eab308 0%, var(--gramado-green) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.76rem;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px -3px rgba(234, 179, 8, 0.45);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-copiar:active {
+    transform: scale(0.96);
+    filter: brightness(0.95);
+}
+
+.pix-feedback {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #15803d;
+    min-height: 14px;
+}
+
+/* Campo de nome */
+.nome-input {
+    width: 100%;
+    background: var(--card-surface);
+    border: 1.5px solid var(--border-strong);
+    padding: 14px 16px;
+    border-radius: 14px;
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    outline: none;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.3);
+}
+
+.nome-input::placeholder {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.nome-input:focus {
+    border-color: var(--taca-gold);
+    box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.22);
+}
+
+.nome-input:disabled {
+    background: #e2e8f0;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+/* Fase e card de confronto */
+.tabela-jogos,
+.grid-jogos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fase-titulo-hud {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--taca-gold-dark);
+    background: rgba(245, 197, 66, 0.16);
+    border: 1px solid rgba(245, 197, 66, 0.38);
+    border-left: 4px solid var(--taca-gold);
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+.card-confronto {
+    background: var(--card-surface);
+    border: 1.5px solid rgba(245, 197, 66, 0.65);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-confronto.ativo {
+    border-color: var(--taca-gold);
+    transform: translateY(-2px);
+}
+
+.confronto-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.confronto-fase {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--taca-gold-dark);
+    background: rgba(245, 197, 66, 0.18);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.confronto-data {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.confronto-duelo {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.time-bloco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.escudo-wrap {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.escudo-img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+}
+
+.time-nome {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.placar-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 15px;
+    background: var(--card-soft);
+    border: 1.5px dashed rgba(217, 119, 6, 0.45);
+}
+
+.palpite-input {
+    width: 48px;
+    height: 48px;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    background: var(--card-surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 10px;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.palpite-input::-webkit-inner-spin-button,
+.palpite-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.palpite-input:focus {
+    border-color: var(--taca-gold-dark);
+    box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.22);
+}
+
+.palpite-input.preenchido {
+    border-color: var(--gramado-green);
+    color: #15803d;
+}
+
+.palpite-input:disabled {
+    background: #e2e8f0;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.placar-x {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--taca-gold-dark);
+}
+
+/* Botão principal */
+.btn-enviar {
+    width: 100%;
+    min-height: 52px;
+    background: linear-gradient(135deg, var(--gramado-green) 0%, #eab308 100%);
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px -4px rgba(234, 179, 8, 0.42);
+}
+
+.btn-enviar.encerrado {
+    background: #1e293b;
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.mensagem-status {
+    text-align: center;
+    font-size: 0.83rem;
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 20px;
+    color: #f8fafc;
+}
+
+/* Modo escuro da Libertadores */
+body.dark-theme .banner {
+    background: linear-gradient(180deg, #17223b 0%, #0d1526 100%);
+    border-color: rgba(245, 197, 66, 0.48);
+}
+
+body.dark-theme .banner-ano,
+body.dark-theme .fase-titulo-hud,
+body.dark-theme .confronto-fase,
+body.dark-theme .valor-bolao strong,
+body.dark-theme .pix-titulo,
+body.dark-theme .placar-x {
+    color: #fde047;
+}
+
+body.dark-theme .titulo-destaque {
+    background: linear-gradient(135deg, #fde047 0%, #4ade80 65%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.dark-theme .pix-feedback,
+body.dark-theme .palpite-input.preenchido {
+    color: #4ade80;
+}
+
+body.dark-theme .nome-input:disabled,
+body.dark-theme .palpite-input:disabled {
+    background: #070c17;
+    color: #64748b;
+}
+
+/* ============================================================
+   ENFEITES DE NATAL NO ESTÁDIO
+   ============================================================ */
+
+.natal-snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+    background-image:
+        radial-gradient(2px 2px at 15% 18%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 36% 62%, rgba(253, 224, 71, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 62% 30%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 74%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+    background-size: 320px 320px;
+    animation: neveEstadio 19s linear infinite;
+}
+
+@keyframes neveEstadio {
+    from { background-position: 0 0, 0 0, 0 0, 0 0; }
+    to { background-position: 0 320px, -35px 320px, 28px 320px, -22px 320px; }
+}
+
+.natal-lights {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 8px;
+    margin: -14px 0 11px;
+    border-top: 1.5px solid rgba(148, 163, 184, 0.25);
+}
+
+.natal-lights span {
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    display: inline-block;
+}
+
+.natal-lights span:nth-child(3n + 1) {
+    background: #ef4444;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.55);
+}
+
+.natal-lights span:nth-child(3n + 2) {
+    background: #facc15;
+    box-shadow: 0 2px 8px rgba(250, 204, 21, 0.6);
+}
+
+.natal-lights span:nth-child(3n + 3) {
+    background: #22c55e;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.55);
+}
+
+.badge-natal {
+    position: relative;
+    overflow: visible;
+}
+
+.gorro-natal {
+    position: absolute;
+    top: -9px;
+    left: -6px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 12px solid #dc2626;
+    transform: rotate(-22deg);
+    pointer-events: none;
+}
+
+.gorro-natal::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: -9px;
+    width: 18px;
+    height: 4px;
+    background: #ffffff;
+    border-radius: 999px;
+}
+
+.gorro-natal::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: 5px;
+    height: 5px;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.btn-atalho,
+.info-bolao,
+.card-pix,
+.card-confronto {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-atalho::before,
+.info-bolao::before,
+.card-pix::before,
+.card-confronto::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    pointer-events: none;
+    z-index: 2;
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: 160px 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L160,0 L160,7 C140,12 120,2 100,7 C80,12 60,2 40,7 C20,12 10,7 0,7 Z' fill='%23ffffff' fill-opacity='0.96'/%3E%3C/svg%3E");
+    opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .natal-snow-layer {
+        animation: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .confronto-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .palpite-input {
+        width: 42px;
+        height: 44px;
+        font-size: 1.15rem;
+    }
+}

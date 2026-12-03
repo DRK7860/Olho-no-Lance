@@ -1,0 +1,753 @@
+/* ============================================================
+   ESTILIZAÇÃO PADRÃO - BRASILEIRÃO (BARZINHO NATALINO LEVE)
+   ============================================================ */
+
+:root {
+    --bg-page: #07131d;
+    --card-surface: #ffffff;
+    --card-soft: #f8fafc;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --brasil-green: #16a34a;
+    --brasil-green-dark: #15803d;
+    --brasil-yellow: #facc15;
+    --brasil-blue: #2563eb;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+}
+
+body.dark-theme {
+    --bg-page: #07131d;
+    --card-surface: #102433;
+    --card-soft: #163044;
+    --border-subtle: rgba(250, 204, 21, 0.22);
+    --border-strong: rgba(74, 222, 128, 0.35);
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body.clean-page-body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px 14px 38px;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.bg-blur-ambient {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 12% 15%, rgba(22, 163, 74, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(250, 204, 21, 0.11), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.15), transparent 48%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.label-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Topo e botão de tema */
+.top-controls {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(250, 204, 21, 0.28);
+    color: #f8fafc;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+/* Banner estilo placa de barzinho */
+.banner {
+    text-align: center;
+    padding: 24px 20px 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1.5px solid rgba(250, 204, 21, 0.55);
+    border-radius: 20px;
+    box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--brasil-green), var(--brasil-yellow), var(--brasil-blue));
+}
+
+.banner-kicker {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.badge-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--brasil-green), var(--brasil-green-dark));
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.banner-ano {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--brasil-blue);
+    background: rgba(37, 99, 235, 0.1);
+    border: 1px dashed rgba(217, 119, 6, 0.45);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.banner-titulo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.05;
+}
+
+.titulo-topo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.titulo-destaque {
+    font-family: 'Chakra Petch', 'Plus Jakarta Sans', sans-serif;
+    font-style: italic;
+    font-size: 1.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--brasil-green-dark) 0%, var(--brasil-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.flag-inline {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.subtitulo-bar {
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Atalhos entre campeonatos */
+.atalhos-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.btn-atalho {
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
+}
+
+/* Painel de regras */
+.info-bolao {
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.25);
+}
+
+.info-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.valor-bolao {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.valor-bolao strong {
+    color: var(--brasil-blue);
+    font-weight: 800;
+}
+
+.badge-status-rodada {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--brasil-green-dark);
+    background: rgba(22, 163, 74, 0.14);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.regras-lista {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.regras-lista li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.regras-lista strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.ponto-indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.ponto-indicador.exato { background-color: #10b981; }
+.ponto-indicador.resultado { background-color: #f59e0b; }
+.ponto-indicador.erro { background-color: #ef4444; }
+
+/* Seção Pix Minimalista */
+.card-pix {
+    background: var(--card-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 15px 18px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.25);
+}
+
+.pix-linha-unica {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pix-info-curta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pix-titulo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--brasil-green-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.pix-subtexto {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.btn-copiar {
+    background: linear-gradient(135deg, var(--brasil-green) 0%, var(--brasil-blue) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.76rem;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px -3px rgba(22, 163, 74, 0.4);
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-copiar:active {
+    transform: scale(0.96);
+    filter: brightness(0.95);
+}
+
+.pix-feedback {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--brasil-green-dark);
+    min-height: 14px;
+}
+
+/* Campo de nome */
+.nome-input {
+    width: 100%;
+    background: var(--card-surface);
+    border: 1.5px solid var(--border-strong);
+    padding: 14px 16px;
+    border-radius: 14px;
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    outline: none;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.25);
+}
+
+.nome-input::placeholder {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.nome-input:focus {
+    border-color: var(--brasil-green);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+.nome-input:disabled {
+    background: #e2e8f0;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+/* Área de jogos / aviso de espera */
+.tabela-jogos,
+.grid-jogos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-aguardando {
+    background: var(--card-surface);
+    border: 1.5px dashed rgba(217, 119, 6, 0.45);
+    border-radius: 16px;
+    padding: 26px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.3);
+}
+
+.icone-balcao {
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    background: rgba(250, 204, 21, 0.14);
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.titulo-aguardando {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--brasil-blue);
+}
+
+.texto-aguardando {
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 420px;
+}
+
+/* Cards de confronto */
+.card-confronto {
+    background: var(--card-surface);
+    border: 1.5px solid rgba(234, 179, 8, 0.55);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+}
+
+.card-topo-info {
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.data-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+}
+
+.card-corpo-confronto {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.team-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.team-logo-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.team-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.placar-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 13px;
+    background: var(--card-soft);
+    border: 1px dashed rgba(217, 119, 6, 0.42);
+}
+
+.palpite-input {
+    width: 46px;
+    height: 44px;
+    text-align: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    background: var(--card-surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 10px;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.palpite-input::-webkit-inner-spin-button,
+.palpite-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.palpite-input:focus {
+    border-color: var(--brasil-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.palpite-input.preenchido {
+    border-color: var(--brasil-green);
+    color: var(--brasil-green-dark);
+}
+
+.palpite-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.vs-confronto {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* Botão principal */
+.btn-enviar {
+    width: 100%;
+    min-height: 50px;
+    background: linear-gradient(135deg, var(--brasil-green) 0%, var(--brasil-blue) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 15px 16px;
+    border-radius: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.94rem;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px -4px rgba(22, 163, 74, 0.42);
+}
+
+.btn-enviar.encerrado,
+.btn-enviar.aguardando {
+    background: #1e293b;
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.mensagem-status {
+    text-align: center;
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 18px;
+    color: #e2e8f0;
+}
+
+/* Ajustes no modo escuro de barzinho */
+body.dark-theme .banner {
+    background: linear-gradient(180deg, #163044 0%, #102433 100%);
+    border-color: rgba(250, 204, 21, 0.36);
+}
+
+body.dark-theme .banner-ano {
+    color: var(--brasil-yellow);
+    background: rgba(250, 204, 21, 0.12);
+}
+
+body.dark-theme .titulo-destaque {
+    background: linear-gradient(135deg, #4ade80 0%, #facc15 65%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.dark-theme .valor-bolao strong,
+body.dark-theme .titulo-aguardando {
+    color: var(--brasil-yellow);
+}
+
+body.dark-theme .badge-status-rodada,
+body.dark-theme .pix-titulo,
+body.dark-theme .pix-feedback {
+    color: #4ade80;
+}
+
+body.dark-theme .nome-input:disabled {
+    background: rgba(7, 19, 29, 0.72);
+    color: var(--texto-apagado);
+}
+
+/* ============================================================
+   ENFEITES DE NATAL LEVES (BARZINHO NATALINO)
+   ============================================================ */
+
+.natal-snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.32;
+    background-image:
+        radial-gradient(2px 2px at 14% 20%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 34% 66%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 58% 34%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(2px 2px at 82% 72%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
+    background-size: 340px 340px;
+    animation: neveSuaveBrasil 22s linear infinite;
+}
+
+@keyframes neveSuaveBrasil {
+    from { background-position: 0 0, 0 0, 0 0, 0 0; }
+    to { background-position: 0 340px, -30px 340px, 25px 340px, -20px 340px; }
+}
+
+.natal-lights {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 8px;
+    margin: -14px 0 10px;
+    border-top: 1.5px solid rgba(148, 163, 184, 0.25);
+}
+
+.natal-lights span {
+    width: 6px;
+    height: 9px;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    display: inline-block;
+}
+
+.natal-lights span:nth-child(3n + 1) {
+    background: #ef4444;
+    box-shadow: 0 2px 7px rgba(239, 68, 68, 0.45);
+}
+
+.natal-lights span:nth-child(3n + 2) {
+    background: #facc15;
+    box-shadow: 0 2px 7px rgba(250, 204, 21, 0.5);
+}
+
+.natal-lights span:nth-child(3n + 3) {
+    background: #22c55e;
+    box-shadow: 0 2px 7px rgba(34, 197, 94, 0.45);
+}
+
+.badge-natal {
+    position: relative;
+    overflow: visible;
+}
+
+.gorro-natal {
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 11px solid #dc2626;
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+.gorro-natal::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: -8px;
+    width: 16px;
+    height: 3.5px;
+    background: #ffffff;
+    border-radius: 999px;
+}
+
+.gorro-natal::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -2.5px;
+    width: 4.5px;
+    height: 4.5px;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.btn-atalho,
+.info-bolao,
+.card-pix,
+.card-aguardando,
+.card-confronto {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-atalho::before,
+.info-bolao::before,
+.card-pix::before,
+.card-aguardando::before,
+.card-confronto::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 13px;
+    pointer-events: none;
+    z-index: 2;
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: 160px 13px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 13' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L160,0 L160,6.5 C140,11 120,2 100,6.5 C80,11 60,2 40,6.5 C20,11 10,6.5 0,6.5 Z' fill='%23ffffff' fill-opacity='0.94'/%3E%3C/svg%3E");
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .natal-snow-layer {
+        animation: none;
+    }
+}
