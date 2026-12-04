@@ -1,18 +1,60 @@
 :root {
-  --bg: #0b0f17;
-  --surface: #121826;
-  --surface-2: #182134;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-accent: rgba(34, 197, 94, 0.35);
-  --text: #f3f6fb;
-  --muted: #a6b2c6;
+  --bg: #070b12;
+  --surface: #0f1624;
+  --surface-2: #162033;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(34, 197, 94, 0.42);
+  --text: #f8fafc;
+  --muted: #94a3b8;
   --accent: #22c55e;
-  --accent-text: #062111;
+  --accent-glow: rgba(34, 197, 94, 0.45);
+  --accent-text: #041f0e;
   --gold: #facc15;
   --crimson: #ef4444;
   --info: #38bdf8;
-  --radius: 18px;
-  --max-w: 1080px;
+  --radius: 20px;
+  --max-w: 1100px;
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Temas alternáveis pelo botão no topo */
+[data-tema="gala"] {
+  --accent: #facc15;
+  --accent-glow: rgba(250, 204, 21, 0.45);
+  --accent-text: #1a1302;
+  --border-accent: rgba(250, 204, 21, 0.45);
+}
+
+[data-tema="brasil"] {
+  --accent: #16a34a;
+  --accent-glow: rgba(22, 163, 74, 0.5);
+  --accent-text: #ffffff;
+  --gold: #fde047;
+  --border-accent: rgba(253, 224, 71, 0.45);
+}
+
+@property --angulo-borda {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes girarBordaLuz {
+  to {
+    --angulo-borda: 360deg;
+  }
+}
+
+@keyframes pulsarSinal {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.65;
+  }
 }
 
 *,
@@ -28,19 +70,33 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
   background:
-    radial-gradient(circle at 15% 0%, rgba(34, 197, 94, 0.1), transparent 42%),
-    radial-gradient(circle at 85% 10%, rgba(250, 204, 21, 0.08), transparent 42%),
-    radial-gradient(circle at 50% 95%, rgba(239, 68, 68, 0.06), transparent 48%),
+    radial-gradient(ellipse 80% 45% at 20% -5%, rgba(34, 197, 94, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 5%, rgba(250, 204, 21, 0.11), transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.08), transparent 55%),
     var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.52;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   position: relative;
   overflow-x: hidden;
+}
+
+/* Malha tática sutil no fundo da página */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 42px 42px;
 }
 
 a {
@@ -62,18 +118,18 @@ img {
   z-index: 1;
 }
 
-/* Neve leve de fundo */
+/* Partículas leves de estádio */
 .natal-snow-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.32;
+  opacity: 0.35;
   background-image:
     radial-gradient(2px 2px at 14% 20%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
-    radial-gradient(2.5px 2.5px at 38% 64%, rgba(250, 204, 21, 0.75) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 38% 64%, rgba(250, 204, 21, 0.8) 50%, transparent 100%),
     radial-gradient(1.8px 1.8px at 66% 28%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
-    radial-gradient(2px 2px at 86% 72%, rgba(74, 222, 128, 0.7) 50%, transparent 100%);
+    radial-gradient(2px 2px at 86% 72%, rgba(74, 222, 128, 0.75) 50%, transparent 100%);
   background-size: 340px 340px;
   animation: neveSuave 22s linear infinite;
 }
@@ -83,21 +139,23 @@ img {
   to { background-position: 0 340px, -28px 340px, 24px 340px, -18px 340px; }
 }
 
-/* Topbar */
+/* ============================================================
+   TOPBAR ESTILO TRANSMISSÃO ESPORTIVA
+   ============================================================ */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(11, 15, 23, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  z-index: 25;
+  background: rgba(7, 11, 18, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .topbar__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   min-height: 64px;
 }
 
@@ -105,9 +163,11 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 800;
-  font-size: 1.08rem;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.24rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
 }
 
 .brand__dot {
@@ -115,7 +175,8 @@ img {
   height: 10px;
   border-radius: 999px;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+  box-shadow: 0 0 14px var(--accent);
+  animation: pulsarSinal 2s ease-in-out infinite;
 }
 
 .nav-acoes {
@@ -124,13 +185,13 @@ img {
   gap: 8px;
 }
 
-/* Faixa de resenha e fim de ano */
+/* Faixa ticker no topo */
 .faixa-resenha {
-  background: linear-gradient(90deg, rgba(22, 163, 74, 0.16), rgba(250, 204, 21, 0.14), rgba(239, 68, 68, 0.16));
-  border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(250, 204, 21, 0.16), rgba(56, 189, 248, 0.16));
+  border-bottom: 1px solid rgba(250, 204, 21, 0.25);
   padding: 7px 0;
   font-size: 0.8rem;
-  color: #e2e8f0;
+  color: #f1f5f9;
   position: relative;
   z-index: 2;
 }
@@ -144,17 +205,24 @@ img {
 }
 
 .faixa-resenha__pill {
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: #fde047;
-  background: rgba(250, 204, 21, 0.14);
-  border: 1px solid rgba(250, 204, 21, 0.35);
-  padding: 2px 9px;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  padding: 2px 10px;
   border-radius: 999px;
 }
 
-/* Botões */
+/* ============================================================
+   BOTÕES COM EFEITO SHINE (REFLEXO DE LUZ)
+   ============================================================ */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -162,35 +230,56 @@ img {
   padding: 11px 16px;
   border-radius: 12px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+}
+
+.btn:hover::after {
+  left: 140%;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn--primario {
   background: var(--accent);
   color: var(--accent-text);
-  box-shadow: 0 8px 20px -6px rgba(34, 197, 94, 0.45);
-}
-
-.btn--primario:hover {
-  filter: brightness(1.06);
+  box-shadow: 0 10px 24px -6px var(--accent-glow);
 }
 
 .btn--secundario {
-  background: rgba(24, 33, 52, 0.88);
+  background: rgba(22, 32, 51, 0.9);
   color: var(--text);
-  border-color: var(--border);
-  backdrop-filter: blur(6px);
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
 }
 
 .btn--secundario:hover {
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: var(--gold);
+}
+
+.btn--icone {
+  padding: 9px 12px;
+  font-size: 0.82rem;
 }
 
 .btn--bloco {
@@ -199,7 +288,7 @@ img {
 }
 
 /* ============================================================
-   HERO COM BANNER 1 DE FUNDO E JOGADORES NOS CANTOS
+   HERO ARENA COM BORDA LUMINOSA ANIMADA E HOLOFOTES
    ============================================================ */
 .hero {
   padding: 24px 0 16px;
@@ -209,26 +298,19 @@ img {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
-  border: 1px solid var(--border-accent);
+  border: 2px solid transparent;
   padding: 28px 22px 24px;
   display: grid;
   gap: 20px;
-  box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.75);
+  box-shadow:
+    0 24px 55px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   background:
-    linear-gradient(125deg, rgba(8, 12, 20, 0.92) 0%, rgba(15, 23, 42, 0.80) 52%, rgba(8, 12, 20, 0.94) 100%),
-    url("./assets/decoracao/banner-1.png") center / cover no-repeat,
-    var(--surface);
-}
-
-.hero__box::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--gold), var(--crimson), var(--info));
-  z-index: 2;
+    radial-gradient(circle at 50% -15%, rgba(250, 204, 21, 0.22), transparent 55%),
+    linear-gradient(125deg, rgba(7, 11, 18, 0.92) 0%, rgba(15, 23, 42, 0.78) 52%, rgba(7, 11, 18, 0.94) 100%) padding-box,
+    url("./assets/decoracao/banner-1.png") center / cover no-repeat padding-box,
+    conic-gradient(from var(--angulo-borda), var(--accent), var(--gold), var(--info), var(--accent)) border-box;
+  animation: girarBordaLuz 7s linear infinite;
 }
 
 .hero__conteudo,
@@ -241,16 +323,25 @@ img {
 .hero__player {
   position: absolute;
   bottom: 0;
-  height: 215px;
+  height: 220px;
   width: auto;
   object-fit: contain;
   object-position: bottom;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.35;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.9));
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 72%, transparent 100%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 72%, transparent 100%);
+  opacity: 0.36;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.95));
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.98) 74%, transparent 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.98) 74%, transparent 100%);
+  transition: transform 0.35s ease;
+}
+
+.hero__box:hover .hero__player--left {
+  transform: translateX(4px) scale(1.02);
+}
+
+.hero__box:hover .hero__player--right {
+  transform: translateX(-4px) scale(1.02);
 }
 
 .hero__player--left {
@@ -262,23 +353,30 @@ img {
 }
 
 .hero__tag {
-  display: inline-block;
-  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--accent);
   background: rgba(34, 197, 94, 0.14);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  padding: 5px 11px;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  padding: 5px 12px;
   border-radius: 999px;
   margin-bottom: 10px;
 }
 
 .hero__titulo {
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
-  line-height: 1.14;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.4vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   margin-bottom: 10px;
-  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
 }
 
 .hero__texto {
@@ -303,24 +401,24 @@ img {
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: #cbd5e1;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
 }
 
 .hero__trofeu {
-  width: 84px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
   justify-self: start;
-  filter: drop-shadow(0 10px 22px rgba(250, 204, 21, 0.38));
-  transition: transform 0.22s ease;
+  filter: drop-shadow(0 12px 24px rgba(250, 204, 21, 0.45));
+  transition: transform 0.25s ease;
 }
 
 .hero__trofeu:hover {
-  transform: scale(1.06) rotate(-3deg);
+  transform: scale(1.08) rotate(-4deg);
 }
 
 /* ============================================================
-   SEÇÃO TORNEIOS COM BANNER 2 DE FUNDO E CRAQUES NOS CANTOS
+   SEÇÃO TORNEIOS COM LINHAS DE CAMPO E CRAQUES
    ============================================================ */
 .secao {
   padding: 16px 0;
@@ -330,14 +428,30 @@ img {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
-  border: 1px solid rgba(250, 204, 21, 0.24);
-  padding: 20px 18px 22px;
-  margin: 6px 0 12px;
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  padding: 22px 18px 24px;
+  margin: 6px 0 14px;
   background:
-    linear-gradient(180deg, rgba(11, 15, 23, 0.82) 0%, rgba(18, 24, 38, 0.94) 60%, rgba(11, 15, 23, 0.98) 100%),
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(7, 11, 18, 0.82) 0%, rgba(15, 22, 36, 0.95) 60%, rgba(7, 11, 18, 0.98) 100%),
     url("./assets/decoracao/banner-2.png") center top / cover no-repeat,
     var(--surface);
-  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
+}
+
+/* Círculo central sutil estilo gramado no topo do painel */
+.secao--torneios::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .natal-lights {
@@ -360,17 +474,17 @@ img {
 
 .natal-lights span:nth-child(3n + 1) {
   background: var(--crimson);
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.65);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
 }
 
 .natal-lights span:nth-child(3n + 2) {
   background: var(--gold);
-  box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
 }
 
 .natal-lights span:nth-child(3n + 3) {
   background: var(--accent);
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
 }
 
 .torneios__player {
@@ -382,7 +496,7 @@ img {
   object-position: top;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.35;
+  opacity: 0.36;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.85));
   -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.98) 65%, transparent 100%);
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.98) 65%, transparent 100%);
@@ -411,9 +525,10 @@ img {
 }
 
 .secao__titulo {
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .secao__sub {
@@ -421,7 +536,9 @@ img {
   font-size: 0.9rem;
 }
 
-/* Grid de Torneios */
+/* ============================================================
+   CARDS COM BRILHO INTERATIVO NO CURSOR (--mx, --my)
+   ============================================================ */
 .grid-torneios {
   display: grid;
   grid-template-columns: 1fr;
@@ -431,64 +548,70 @@ img {
 }
 
 .card {
-  background: rgba(18, 24, 38, 0.92);
-  border: 1px solid var(--border);
+  position: relative;
+  background-color: rgba(15, 22, 36, 0.92);
+  background-image: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(250, 204, 21, 0.11),
+    transparent 70%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius);
   padding: 18px;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .torneio-card {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .torneio-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(250, 204, 21, 0.42);
-  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.7);
+  transform: translateY(-4px);
+  border-color: rgba(250, 204, 21, 0.5);
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.8);
 }
 
 /* Destaque exclusivo: card da Copa do Brasil (Palmeiras x Grêmio) */
 .torneio-card:has(a[href*="copa"]),
+.torneio-card[data-torneio="copa-brasil"],
 .torneio-card[data-torneio="copa"] {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(250, 204, 21, 0.55);
-  box-shadow: 0 14px 30px -12px rgba(250, 204, 21, 0.25);
+  border: 2px solid transparent;
+  box-shadow: 0 16px 34px -12px rgba(250, 204, 21, 0.32);
   background:
     linear-gradient(
       180deg,
-      rgba(11, 15, 23, 0.58) 0%,
-      rgba(11, 15, 23, 0.86) 52%,
-      rgba(11, 15, 23, 0.97) 100%
-    ),
-    url("./assets/decoracao/banner-copa.PNG") center 18% / cover no-repeat,
-    var(--surface);
+      rgba(7, 11, 18, 0.55) 0%,
+      rgba(7, 11, 18, 0.86) 52%,
+      rgba(7, 11, 18, 0.97) 100%
+    ) padding-box,
+    url("./assets/decoracao/banner-copa.PNG") center 18% / cover no-repeat padding-box,
+    conic-gradient(from var(--angulo-borda), var(--gold), var(--accent), var(--gold)) border-box;
+  animation: girarBordaLuz 5s linear infinite;
 }
 
-.torneio-card:has(a[href*="copa"]):hover,
-.torneio-card[data-torneio="copa"]:hover {
-  border-color: var(--gold);
-  box-shadow: 0 18px 36px -10px rgba(250, 204, 21, 0.38);
-}
-
-.torneio-card:has(a[href*="copa"]) .torneio-card__titulo {
+.torneio-card:has(a[href*="copa"]) .torneio-card__titulo,
+.torneio-card[data-torneio="copa-brasil"] .torneio-card__titulo {
   color: #ffffff;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
 }
 
-.torneio-card:has(a[href*="copa"]) .torneio-card__desc {
+.torneio-card:has(a[href*="copa"]) .torneio-card__desc,
+.torneio-card[data-torneio="copa-brasil"] .torneio-card__desc {
   color: #e2e8f0;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
 }
 
-.torneio-card:has(a[href*="copa"]) .btn--bloco {
+.torneio-card:has(a[href*="copa"]) .btn--bloco,
+.torneio-card[data-torneio="copa-brasil"] .btn--bloco {
   background: var(--gold);
-  color: #0b0f17;
-  box-shadow: 0 8px 20px -6px rgba(250, 204, 21, 0.5);
+  color: #070b12;
+  box-shadow: 0 8px 22px -6px rgba(250, 204, 21, 0.55);
 }
 
 .torneio-card__topo {
@@ -504,13 +627,18 @@ img {
 }
 
 .card-escudos img {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
   background: var(--surface-2);
   border: 2px solid var(--surface);
   border-radius: 999px;
   margin-left: -6px;
+  transition: transform 0.2s ease;
+}
+
+.torneio-card:hover .card-escudos img {
+  transform: scale(1.08);
 }
 
 .card-escudos img:first-child {
@@ -518,25 +646,32 @@ img {
 }
 
 .badge {
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
 
 .badge--ativo {
-  background: rgba(34, 197, 94, 0.16);
+  background: rgba(34, 197, 94, 0.18);
   color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
 }
 
 .badge--neutro {
-  background: rgba(56, 189, 248, 0.16);
+  background: rgba(56, 189, 248, 0.18);
   color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 .torneio-card__titulo {
-  font-size: 1.12rem;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  letter-spacing: 0.01em;
 }
 
 .torneio-card__desc {
@@ -544,7 +679,7 @@ img {
   font-size: 0.9rem;
 }
 
-/* Regras rápidas */
+/* Regras rápidas com craques */
 .grid-regras {
   display: grid;
   grid-template-columns: 1fr;
@@ -552,21 +687,27 @@ img {
 }
 
 .regra-item {
-  border-top: 3px solid rgba(34, 197, 94, 0.45);
+  border-top: 3px solid rgba(34, 197, 94, 0.55);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.regra-item:hover {
+  transform: translateY(-3px);
 }
 
 .regra-item--ouro {
-  border-top-color: rgba(250, 204, 21, 0.6);
+  border-top-color: rgba(250, 204, 21, 0.7);
 }
 
 .regra-item--vermelho {
-  border-top-color: rgba(239, 68, 68, 0.55);
+  border-top-color: rgba(239, 68, 68, 0.65);
 }
 
 .regra-item strong {
+  font-family: var(--font-display);
   display: block;
   margin-bottom: 4px;
-  font-size: 0.98rem;
+  font-size: 1.06rem;
 }
 
 .regra-item p {
@@ -580,24 +721,26 @@ img {
 .secao--outlet {
   position: relative;
   border-radius: var(--radius);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 20px 18px;
-  margin: 8px 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 22px 18px;
+  margin: 8px 0 16px;
   background:
-    linear-gradient(135deg, rgba(11, 15, 23, 0.92), rgba(18, 24, 38, 0.95)),
+    linear-gradient(135deg, rgba(7, 11, 18, 0.92), rgba(15, 22, 36, 0.95)),
     url("./assets/decoracao/banner-1.png") center / cover no-repeat;
+  box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.78);
 }
 
 .outlet-tag {
   display: inline-block;
   width: fit-content;
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #0b0f17;
+  color: #070b12;
   background: var(--gold);
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   margin-bottom: 4px;
 }
@@ -629,7 +772,7 @@ img {
   flex-wrap: nowrap;
   gap: 14px;
   width: max-content;
-  padding: 4px 0;
+  padding: 6px 0;
 }
 
 .outlet-card {
@@ -639,18 +782,18 @@ img {
   flex-direction: column;
   justify-content: flex-end;
   aspect-ratio: 3 / 4;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   background: var(--surface-2);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   -webkit-user-drag: none;
 }
 
 .outlet-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.85);
+  transform: translateY(-5px) scale(1.015);
+  border-color: var(--gold);
+  box-shadow: 0 16px 32px -12px rgba(250, 204, 21, 0.32);
 }
 
 .outlet-card img {
@@ -660,44 +803,53 @@ img {
   height: 100%;
   object-fit: cover;
   pointer-events: none;
+  transition: transform 0.35s ease;
+}
+
+.outlet-card:hover img {
+  transform: scale(1.05);
 }
 
 .outlet-card__rodape {
   position: relative;
   z-index: 2;
-  padding: 28px 10px 10px;
-  background: linear-gradient(to top, rgba(8, 12, 20, 0.96) 35%, transparent 100%);
+  padding: 32px 11px 11px;
+  background: linear-gradient(to top, rgba(7, 11, 18, 0.98) 38%, transparent 100%);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .outlet-card__rodape strong {
-  font-size: 0.88rem;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  line-height: 1.18;
 }
 
 .outlet-selo {
   width: fit-content;
+  font-family: var(--font-display);
   font-size: 0.68rem;
-  font-weight: 800;
-  padding: 2px 7px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
   border-radius: 6px;
-  background: rgba(250, 204, 21, 0.2);
+  background: rgba(250, 204, 21, 0.22);
   color: #fde047;
-  border: 1px solid rgba(250, 204, 21, 0.35);
+  border: 1px solid rgba(250, 204, 21, 0.4);
 }
 
 .outlet-selo--verde {
-  background: rgba(34, 197, 94, 0.2);
+  background: rgba(34, 197, 94, 0.22);
   color: #4ade80;
-  border-color: rgba(34, 197, 94, 0.35);
+  border-color: rgba(34, 197, 94, 0.4);
 }
 
 .outlet-selo--azul {
-  background: rgba(56, 189, 248, 0.2);
+  background: rgba(56, 189, 248, 0.22);
   color: #7dd3fc;
-  border-color: rgba(56, 189, 248, 0.35);
+  border-color: rgba(56, 189, 248, 0.4);
 }
 
 /* ============================================================
@@ -713,18 +865,18 @@ img {
   position: absolute;
   right: 4px;
   bottom: 0;
-  height: 118px;
+  height: 120px;
   width: auto;
   object-fit: contain;
   object-position: bottom right;
   pointer-events: none;
-  opacity: 0.9;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
-  transition: transform 0.2s ease;
+  opacity: 0.92;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.8));
+  transition: transform 0.24s ease;
 }
 
 .card--jogador:hover .card__craque {
-  transform: scale(1.05) translateY(-2px);
+  transform: scale(1.07) translateY(-3px);
 }
 
 /* Rodapé */
@@ -742,16 +894,6 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
-
-.footer__links {
-  display: flex;
-  gap: 16px;
-}
-
-.footer__links a:hover {
-  color: var(--text);
-  text-decoration: underline;
 }
 
 /* Toast */
@@ -783,7 +925,10 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .natal-snow-layer {
+  .natal-snow-layer,
+  .hero__box,
+  .torneio-card:has(a[href*="copa"]),
+  .brand__dot {
     animation: none;
   }
 }
@@ -792,7 +937,7 @@ img {
   .hero__box {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    padding: 34px 118px 26px;
+    padding: 36px 122px 28px;
   }
 
   .hero__meta {
@@ -800,8 +945,8 @@ img {
   }
 
   .hero__player {
-    height: 295px;
-    opacity: 0.92;
+    height: 300px;
+    opacity: 0.94;
   }
 
   .hero__player--left {
@@ -813,21 +958,21 @@ img {
   }
 
   .hero__trofeu {
-    width: 96px;
-    height: 96px;
+    width: 102px;
+    height: 102px;
     justify-self: center;
   }
 
   .secao--torneios {
-    padding: 24px 26px 24px;
+    padding: 26px 26px 26px;
     background:
-      radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.12), transparent 65%),
-      linear-gradient(180deg, rgba(18, 24, 38, 0.95), rgba(11, 15, 23, 0.98));
+      radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.14), transparent 65%),
+      linear-gradient(180deg, rgba(15, 22, 36, 0.95), rgba(7, 11, 18, 0.98));
   }
 
   .torneios__player {
     height: 205px;
-    opacity: 0.88;
+    opacity: 0.9;
   }
 
   .torneios__player--left {

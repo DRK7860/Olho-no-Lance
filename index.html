@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Olho no Lance — Central de Palpites e Ranking</title>
+  <title>Olho no Lance — Central Oficial de Palpites e Classificação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -27,17 +33,17 @@
     </div>
   </header>
 
-  <div class="faixa-resenha" role="note">
+  <div class="faixa-resenha" role="note" aria-label="Aviso da plataforma">
     <div class="container faixa-resenha__inner">
-      <span>🎄 Clima de resenha e fim de ano na rodada</span>
-      <span class="faixa-resenha__pill">🏆 Palpites em dia</span>
+      <span>Seja bem-vindo à central unificada de palpites e acompanhamento esportivo</span>
+      <span class="faixa-resenha__pill">Ambiente organizado</span>
     </div>
   </div>
 
   <main class="container">
-    <section class="hero">
+    <!-- Seção principal de boas-vindas e acesso rápido -->
+    <section class="hero" aria-labelledby="titulo-hero">
       <div class="hero__box">
-        <!-- Jogadores em destaque nos cantos do Hero -->
         <img
           src="./assets/decoracao/pele.png"
           alt=""
@@ -54,133 +60,133 @@
         />
 
         <div class="hero__conteudo">
-          <span class="hero__tag">Link único do bolão</span>
-          <h1 class="hero__titulo">Palpites, torneios e classificação em um só lugar.</h1>
+          <span class="hero__tag">Portal oficial do bolão</span>
+          <h1 id="titulo-hero" class="hero__titulo">Gestão de palpites, competições e ranking em um único endereço.</h1>
           <p class="hero__texto">
-            Escolha a competição da rodada, registre seus palpites antes do início dos jogos
-            e acompanhe a pontuação geral atualizada.
+            Selecione a competição desejada, registre seus prognósticos dentro do prazo estabelecido
+            e acompanhe a classificação geral com clareza e praticidade.
           </p>
 
           <div class="hero__cta">
             <a id="link-palpites-hero" href="./palpites/brasileirao/index.html" class="btn btn--primario">
-              Ir para Palpites
+              Acessar Palpites
             </a>
             <a id="link-ranking-hero" href="./ranking/index.html" class="btn btn--secundario">
-              Ver Ranking Geral
+              Consultar Ranking Geral
             </a>
           </div>
         </div>
 
-        <img id="img-trofeu-hero" src="./assets/Escudos/trofeu.png" alt="Troféu Bolão FC" class="hero__trofeu" />
+        <img id="img-trofeu-hero" src="./assets/Escudos/trofeu.png" alt="Troféu Olho no Lance" class="hero__trofeu" />
 
         <div class="hero__meta">
-          <span>Campeonatos integrados: Brasileirão, Copa do Brasil e Libertadores</span>
-          <span id="status-atualizacao">Hub pronto</span>
+          <span>Competições integradas: Brasileirão, Copa do Brasil e Libertadores</span>
+          <span id="status-atualizacao">Central operacional</span>
         </div>
       </div>
     </section>
 
+    <!-- Catálogo de torneios integrados -->
     <section class="secao secao--torneios" aria-labelledby="titulo-torneios">
-      <!-- Craques nos cantos superiores do painel de torneios -->
-      <img
-        src="./assets/decoracao/messi.png"
-        alt=""
-        aria-hidden="true"
-        class="torneios__player torneios__player--left"
-        data-base="./assets/decoracao/messi"
-      />
-      <img
-        src="./assets/decoracao/cristiano%20ronaldo.png"
-        alt=""
-        aria-hidden="true"
-        class="torneios__player torneios__player--right"
-        data-base="./assets/decoracao/cristiano%20ronaldo"
-      />
-
       <div class="natal-lights" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
       </div>
 
       <div class="secao__cabecalho secao__cabecalho--centro">
-        <h2 id="titulo-torneios" class="secao__titulo">Torneios disponíveis</h2>
-        <p class="secao__sub">Acesse diretamente a grade de palpites de cada competição.</p>
+        <h2 id="titulo-torneios" class="secao__titulo">Competições disponíveis</h2>
+        <p class="secao__sub">Acesse diretamente a grade de palpites de cada torneio integrado.</p>
       </div>
 
       <div id="torneios-grid" class="grid-torneios"></div>
     </section>
 
+    <!-- Diretrizes operacionais de participação -->
     <section class="secao" aria-labelledby="titulo-regras">
       <div class="secao__cabecalho">
-        <h2 id="titulo-regras" class="secao__titulo">Como funciona</h2>
-        <p class="secao__sub">Fluxo simples para palpitar e conferir resultados.</p>
+        <h2 id="titulo-regras" class="secao__titulo">Diretrizes de participação</h2>
+        <p class="secao__sub">Etapas padronizadas para envio de palpites e conferência da pontuação.</p>
       </div>
+
       <div class="grid-regras">
         <article class="card regra-item regra-item--verde card--jogador">
-          <strong>1. Escolha o torneio</strong>
-          <p>Entre na aba da competição desejada e preencha os placares da rodada.</p>
-          <img src="./assets/decoracao/messi.png" alt="" aria-hidden="true" class="card__craque" data-base="./assets/decoracao/messi" />
+          <strong>1. Seleção da competição</strong>
+          <p>Acesse o módulo do torneio correspondente e preencha os placares previstos para a rodada.</p>
+          <img
+            src="./assets/decoracao/messi.png"
+            alt=""
+            aria-hidden="true"
+            class="card__craque"
+            data-base="./assets/decoracao/messi"
+          />
         </article>
+
         <article class="card regra-item regra-item--ouro card--jogador">
-          <strong>2. Acompanhe a tabela</strong>
-          <p>Após o lançamento dos resultados, confira sua posição no ranking geral.</p>
-          <img src="./assets/decoracao/cristiano%20ronaldo.png" alt="" aria-hidden="true" class="card__craque" data-base="./assets/decoracao/cristiano%20ronaldo" />
+          <strong>2. Apuração e classificação</strong>
+          <p>Após a publicação oficial dos resultados, verifique sua pontuação e colocação no ranking geral.</p>
+          <img
+            src="./assets/decoracao/cristiano%20ronaldo.png"
+            alt=""
+            aria-hidden="true"
+            class="card__craque"
+            data-base="./assets/decoracao/cristiano%20ronaldo"
+          />
         </article>
-        <article class="card regra-item regra-item--vermelho card--jogador">
-          <strong>3. Transparência</strong>
-          <p>Resultados e conferências ficam organizados para consulta rápida da turma.</p>
-          <img src="./assets/decoracao/neymar.png" alt="" aria-hidden="true" class="card__craque" data-base="./assets/decoracao/neymar" />
+
+        <article class="card regra-item regra-item--vermelho">
+          <strong>3. Integridade e consulta</strong>
+          <p>Todos os registros e atualizações permanecem acessíveis para conferência dos participantes.</p>
         </article>
       </div>
     </section>
 
-    <!-- Vitrine estilo outlet esportivo + Esteira infinita de notícias e jogos -->
+    <!-- Vitrine institucional e esteira de acesso a finais, tabelas e portais esportivos -->
     <section class="secao secao--outlet" aria-labelledby="titulo-outlet">
       <div class="secao__cabecalho">
-        <span class="outlet-tag">Central da Resenha</span>
-        <h2 id="titulo-outlet" class="secao__titulo">Finais, Séries &amp; Radar do Futebol</h2>
-        <p class="secao__sub">Acesse a grande final no bolão ou confira notícias, tabelas e jogos do dia.</p>
+        <span class="outlet-tag">Vitrine &amp; Consulta</span>
+        <h2 id="titulo-outlet" class="secao__titulo">Destaques, Séries e Portais Esportivos</h2>
+        <p class="secao__sub">Acompanhe a grande final no sistema ou consulte agendas, classificações e notícias externas.</p>
       </div>
 
       <div class="outlet-marquee" id="outlet-marquee">
         <div class="outlet-grid" id="outlet-track">
           <a href="./palpites/copa-brasil/index.html" class="outlet-card">
-            <img src="./assets/decoracao/banner-copa.PNG" alt="Grande Final Palmeiras e Grêmio" loading="lazy" />
+            <img src="./assets/decoracao/banner-copa.PNG" alt="Grande Final da Copa do Brasil: Palmeiras e Grêmio" loading="lazy" />
             <div class="outlet-card__rodape">
-              <span class="outlet-selo">Palpite Decisivo</span>
-              <strong>Final: Palmeiras x Grêmio</strong>
+              <span class="outlet-selo">Grande Final</span>
+              <strong>Copa do Brasil: Palmeiras x Grêmio</strong>
             </div>
           </a>
 
           <a href="https://ge.globo.com/agenda/" target="_blank" rel="noopener noreferrer" class="outlet-card">
-            <img src="./assets/decoracao/banner-taca.PNG" alt="Agenda e jogos de hoje" loading="lazy" />
+            <img src="./assets/decoracao/banner-taca.PNG" alt="Agenda oficial de partidas e transmissões" loading="lazy" />
             <div class="outlet-card__rodape">
-              <span class="outlet-selo outlet-selo--verde">Agenda ao vivo</span>
-              <strong>Jogos de Hoje ↗</strong>
+              <span class="outlet-selo outlet-selo--verde">Programação</span>
+              <strong>Agenda de Jogos ↗</strong>
             </div>
           </a>
 
           <a href="https://ge.globo.com/futebol/brasileirao-serie-a/" target="_blank" rel="noopener noreferrer" class="outlet-card">
-            <img src="./assets/decoracao/banner-pal.PNG" alt="Tabela Séries A e B" loading="lazy" />
+            <img src="./assets/decoracao/banner-pal.PNG" alt="Classificação e acompanhamento das Séries A e B" loading="lazy" />
             <div class="outlet-card__rodape">
-              <span class="outlet-selo">Classificação</span>
-              <strong>Séries A &amp; B ↗</strong>
+              <span class="outlet-selo">Tabelas</span>
+              <strong>Campeonato Brasileiro (Séries A e B) ↗</strong>
             </div>
           </a>
 
           <a href="https://www.espn.com.br/futebol/" target="_blank" rel="noopener noreferrer" class="outlet-card">
-            <img src="./assets/decoracao/banner-madrid.PNG" alt="Futebol Internacional" loading="lazy" />
+            <img src="./assets/decoracao/banner-madrid.PNG" alt="Cobertura do futebol internacional" loading="lazy" />
             <div class="outlet-card__rodape">
-              <span class="outlet-selo outlet-selo--azul">Europa &amp; Mundo</span>
-              <strong>Futebol Internacional ↗</strong>
+              <span class="outlet-selo outlet-selo--azul">Internacional</span>
+              <strong>Competições Externas ↗</strong>
             </div>
           </a>
 
           <a href="https://www.lance.com.br/" target="_blank" rel="noopener noreferrer" class="outlet-card">
-            <img src="./assets/decoracao/banner-vice.PNG" alt="Notícias e Mercado da Bola" loading="lazy" />
+            <img src="./assets/decoracao/banner-vice.PNG" alt="Portal de notícias esportivas e bastidores" loading="lazy" />
             <div class="outlet-card__rodape">
-              <span class="outlet-selo outlet-selo--verde">Bastidores</span>
-              <strong>Notícias &amp; Mercado ↗</strong>
+              <span class="outlet-selo outlet-selo--verde">Informações</span>
+              <strong>Notícias e Atualizações ↗</strong>
             </div>
           </a>
         </div>
@@ -190,7 +196,7 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>Bolão FC • Organização unificada</span>
+      <span>Olho no Lance • Central de Palpites e Classificação</span>
     </div>
   </footer>
 
@@ -213,5 +219,6 @@
   <script src="./assets/js/caminho.js"></script>
   <script src="./assets/js/ui.js"></script>
   <script src="./assets/js/hub.js"></script>
+  <script src="./assets/js/arena.js"></script>
 </body>
 </html>
