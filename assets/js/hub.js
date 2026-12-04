@@ -15,11 +15,11 @@
     {
       id: "copa-brasil",
       nome: "Copa do Brasil",
-      subtitulo: "Mata-mata • Ida e volta",
-      status: "Acompanhamento ativo",
-      badgeClass: "badge--neutro",
+      subtitulo: "Grande Final • Palmeiras x Grêmio",
+      status: "Final em destaque",
+      badgeClass: "badge--ativo",
       url: rotas.copaBrasil,
-      escudos: ["atletico-mg", "gremio", "cruzeiro", "botafogo"]
+      escudos: ["palmeiras", "gremio"]
     },
     {
       id: "libertadores",
@@ -59,6 +59,7 @@
     TORNEIOS.forEach((torneio) => {
       const card = document.createElement("article");
       card.className = "card torneio-card";
+      card.dataset.torneio = torneio.id;
 
       const topo = document.createElement("div");
       topo.className = "torneio-card__topo";
@@ -130,9 +131,83 @@
     });
   }
 
+  function configurarEsteiraOutlet() {
+    const marquee = document.getElementById("outlet-marquee");
+    const track = document.getElementById("outlet-track");
+    if (!marquee || !track) return;
+
+    const itensOriginais = Array.from(track.children);
+    itensOriginais.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+
+    let isPointerDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let arrastou = false;
+    const velocidade = 0.65;
+
+    marquee.addEventListener("pointerdown", (e) => {
+      isPointerDown = true;
+      arrastou = false;
+      marquee.classList.add("is-dragging");
+      startX = e.clientX;
+      scrollStart = marquee.scrollLeft;
+    });
+
+    window.addEventListener("pointerup", () => {
+      isPointerDown = false;
+      marquee.classList.remove("is-dragging");
+    });
+
+    marquee.addEventListener("pointermove", (e) => {
+      if (!isPointerDown) return;
+      const deltaX = e.clientX - startX;
+      if (Math.abs(deltaX) > 6) {
+        arrastou = true;
+      }
+      marquee.scrollLeft = scrollStart - deltaX * 1.25;
+    });
+
+    marquee.addEventListener(
+      "click",
+      (e) => {
+        if (arrastou) {
+          e.preventDefault();
+          e.stopPropagation();
+          arrastou = false;
+        }
+      },
+      true
+    );
+
+    function animarEsteira() {
+      const metade = track.scrollWidth / 2;
+
+      if (!isPointerDown && metade > 0) {
+        marquee.scrollLeft += velocidade;
+      }
+
+      if (metade > 0) {
+        if (marquee.scrollLeft >= metade) {
+          marquee.scrollLeft -= metade;
+        } else if (marquee.scrollLeft <= 0) {
+          marquee.scrollLeft += metade;
+        }
+      }
+
+      requestAnimationFrame(animarEsteira);
+    }
+
+    requestAnimationFrame(animarEsteira);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     configurarLinksFixos();
     renderizarTorneios();
     configurarRegras();
+    configurarEsteiraOutlet();
   });
 })();

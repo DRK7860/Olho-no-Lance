@@ -465,7 +465,7 @@ img {
       rgba(11, 15, 23, 0.86) 52%,
       rgba(11, 15, 23, 0.97) 100%
     ),
-    url("./assets/decoracao/banner-copa.png") center 18% / cover no-repeat,
+    url("./assets/decoracao/banner-copa.PNG") center 18% / cover no-repeat,
     var(--surface);
 }
 
@@ -575,7 +575,7 @@ img {
 }
 
 /* ============================================================
-   ESTILO OUTLET ESPORTIVO (VITRINE DE BANNERS)
+   ESTILO OUTLET ESPORTIVO + ESTEIRA INFINITA INTERATIVA
    ============================================================ */
 .secao--outlet {
   position: relative;
@@ -602,14 +602,39 @@ img {
   margin-bottom: 4px;
 }
 
+.outlet-marquee {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.outlet-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.outlet-marquee.is-dragging {
+  cursor: grabbing;
+}
+
 .outlet-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+  width: max-content;
+  padding: 4px 0;
 }
 
 .outlet-card {
   position: relative;
+  flex: 0 0 168px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -619,6 +644,7 @@ img {
   border: 1px solid var(--border);
   background: var(--surface-2);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  -webkit-user-drag: none;
 }
 
 .outlet-card:hover {
@@ -633,6 +659,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
 }
 
 .outlet-card__rodape {
@@ -819,8 +846,7 @@ img {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .outlet-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 14px;
+  .outlet-card {
+    flex: 0 0 205px;
   }
 }
