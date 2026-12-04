@@ -241,14 +241,14 @@ img {
 .hero__player {
   position: absolute;
   bottom: 0;
-  height: 210px;
+  height: 215px;
   width: auto;
   object-fit: contain;
   object-position: bottom;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.22;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.85));
+  opacity: 0.35;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.9));
   -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 72%, transparent 100%);
   mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 72%, transparent 100%);
 }
@@ -334,8 +334,8 @@ img {
   padding: 20px 18px 22px;
   margin: 6px 0 12px;
   background:
-    linear-gradient(180deg, rgba(11, 15, 23, 0.84) 0%, rgba(18, 24, 38, 0.93) 58%, rgba(11, 15, 23, 0.96) 100%),
-    url("./assets/decoracao/banner-2.png") center / cover no-repeat,
+    linear-gradient(180deg, rgba(11, 15, 23, 0.82) 0%, rgba(18, 24, 38, 0.94) 60%, rgba(11, 15, 23, 0.98) 100%),
+    url("./assets/decoracao/banner-2.png") center top / cover no-repeat,
     var(--surface);
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
 }
@@ -376,13 +376,13 @@ img {
 .torneios__player {
   position: absolute;
   top: 6px;
-  height: 150px;
+  height: 155px;
   width: auto;
   object-fit: contain;
   object-position: top;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.38;
+  opacity: 0.35;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.85));
   -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.98) 65%, transparent 100%);
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.98) 65%, transparent 100%);
@@ -449,6 +449,46 @@ img {
   transform: translateY(-3px);
   border-color: rgba(250, 204, 21, 0.42);
   box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Destaque exclusivo: card da Copa do Brasil (Palmeiras x Grêmio) */
+.torneio-card:has(a[href*="copa"]),
+.torneio-card[data-torneio="copa"] {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 14px 30px -12px rgba(250, 204, 21, 0.25);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11, 15, 23, 0.58) 0%,
+      rgba(11, 15, 23, 0.86) 52%,
+      rgba(11, 15, 23, 0.97) 100%
+    ),
+    url("./assets/decoracao/banner-copa.png") center 18% / cover no-repeat,
+    var(--surface);
+}
+
+.torneio-card:has(a[href*="copa"]):hover,
+.torneio-card[data-torneio="copa"]:hover {
+  border-color: var(--gold);
+  box-shadow: 0 18px 36px -10px rgba(250, 204, 21, 0.38);
+}
+
+.torneio-card:has(a[href*="copa"]) .torneio-card__titulo {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.torneio-card:has(a[href*="copa"]) .torneio-card__desc {
+  color: #e2e8f0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+}
+
+.torneio-card:has(a[href*="copa"]) .btn--bloco {
+  background: var(--gold);
+  color: #0b0f17;
+  box-shadow: 0 8px 20px -6px rgba(250, 204, 21, 0.5);
 }
 
 .torneio-card__topo {
@@ -534,6 +574,132 @@ img {
   font-size: 0.88rem;
 }
 
+/* ============================================================
+   ESTILO OUTLET ESPORTIVO (VITRINE DE BANNERS)
+   ============================================================ */
+.secao--outlet {
+  position: relative;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 20px 18px;
+  margin: 8px 0 14px;
+  background:
+    linear-gradient(135deg, rgba(11, 15, 23, 0.92), rgba(18, 24, 38, 0.95)),
+    url("./assets/decoracao/banner-1.png") center / cover no-repeat;
+}
+
+.outlet-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0b0f17;
+  background: var(--gold);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.outlet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.outlet-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.outlet-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.85);
+}
+
+.outlet-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.outlet-card__rodape {
+  position: relative;
+  z-index: 2;
+  padding: 28px 10px 10px;
+  background: linear-gradient(to top, rgba(8, 12, 20, 0.96) 35%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.outlet-card__rodape strong {
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+.outlet-selo {
+  width: fit-content;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(250, 204, 21, 0.2);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.outlet-selo--verde {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.outlet-selo--azul {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* ============================================================
+   JOGADORES EM DESTAQUE DENTRO DE CARDS ESPECÍFICOS
+   ============================================================ */
+.card--jogador {
+  position: relative;
+  overflow: hidden;
+  padding-right: 92px;
+}
+
+.card--jogador .card__craque {
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  height: 118px;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom right;
+  pointer-events: none;
+  opacity: 0.9;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+  transition: transform 0.2s ease;
+}
+
+.card--jogador:hover .card__craque {
+  transform: scale(1.05) translateY(-2px);
+}
+
 /* Rodapé */
 .footer {
   margin-top: auto;
@@ -607,8 +773,8 @@ img {
   }
 
   .hero__player {
-    height: 265px;
-    opacity: 0.52;
+    height: 295px;
+    opacity: 0.92;
   }
 
   .hero__player--left {
@@ -627,11 +793,14 @@ img {
 
   .secao--torneios {
     padding: 24px 26px 24px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.12), transparent 65%),
+      linear-gradient(180deg, rgba(18, 24, 38, 0.95), rgba(11, 15, 23, 0.98));
   }
 
   .torneios__player {
-    height: 175px;
-    opacity: 0.55;
+    height: 205px;
+    opacity: 0.88;
   }
 
   .torneios__player--left {
@@ -648,5 +817,10 @@ img {
 
   .grid-regras {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .outlet-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
   }
 }
